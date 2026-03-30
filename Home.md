@@ -20,6 +20,8 @@ Whether you are looking to design complex generative performance patches or deve
    * Deep dive into the `MidiOutNode` and creating decoupled rhythms.
 6. [Tutorials](7_Tutorials.md)
    * Step-by-step guides from your very first patch to advanced generative networks.
+7. [MPE & MIDI Configuration](8_MPE_Setup.md)
+   * Essential setup instructions for both standard and MPE performance.
 
 ### Developer Documentation
 
