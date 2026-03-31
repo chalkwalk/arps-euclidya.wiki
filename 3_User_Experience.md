@@ -11,6 +11,26 @@ To keep you in the "flow state", the UI offers several advanced patching interac
 - **Edge-Drop Auto-Connect**: Dragging and dropping a node onto the left edge of an existing node automatically connects its outputs to the existing node's inputs. Dropping on the right edge does the reverse.
 - **Smart Disconnect**: You can pull cables off of ports to break a connection, or delete nodes by selecting them and pressing `Delete`/`Backspace`.
 
+## Advanced Workflows (CUJs)
+
+These interactions are designed to support several "Critical User Journeys":
+
+### 1. Rapid Signal Prototyping
+
+When you have a specific idea for a sound (e.g., "I need a rhythmic quantizer feeding into a fold node"), you don't need to touch the sidebar.
+
+- **Action**: Right-click the background to insert the first node.
+- **Action**: Use **Ctrl + D** to clone a node you already have configured.
+- **Action**: Drag the new node onto an existing cable to **Splice** it in instantly.
+
+### 2. Iterative Sound Design
+
+Often you have a complex patch but want to audition alternative logic without re-wiring everything.
+
+- **Action**: Right-click the header of a module you want to change.
+- **Action**: Select **"Replace with..."** and choose a new module type.
+- **Benefit**: The system automatically transfers compatible input and output connections to the new node, keeping your signal path intact while you swap the processing logic.
+
 ## The Macro System (DAW Automation)
 
 One of the most important concepts in Arps Euclidya is the **Macro System**. Because nodes exist in a dynamic graph inside the plugin, the DAW itself cannot "see" individual node parameters.

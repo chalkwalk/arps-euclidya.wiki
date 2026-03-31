@@ -14,6 +14,26 @@ This is your primary workspace where you build and connect your node networks.
 - **Fluid Navigation**: You can pan smoothly by clicking and dragging on any empty background space. Use `Ctrl + Scroll` (or `Cmd + Scroll` on macOS) to zoom in and out.
 - **Grid-Centric Layout**: To keep your patches organized, nodes automatically snap to a defined grid. When zoomed in, a subtle background grid appears to help you align your modules.
 
+### Keyboard Shortcuts
+
+Enhance your workflow with these essential shortcuts:
+
+| Shortcut | Action |
+| :--- | :--- |
+| `Delete` / `Backspace` | Remove the selected node. |
+| `Ctrl + D` | **Duplicate** the selected node (clones it to the nearest free spot). |
+| `Space` | **Toggle Transport** (Play/Stop) when in Standalone mode. |
+| `Esc` | Cancel current cable drag or node drag. |
+| `Ctrl + Scroll` | Zoom In/Out. |
+
+### Context Menus (Right-Click)
+
+Access rapid actions without moving your cursor to the sidebar:
+
+- **Canvas Background**: Right-click any empty space to instantly **Insert a Module** at that position.
+- **Module Header**: Right-click the title bar of any node to **Replace** it with a different module type while preserving compatible connections.
+- **Node Knobs**: Right-click any parameter knob to **Map to Macro**.
+
 ### 2. Module Library (Sidebar)
 
 Located in a collapsible sidebar, this is your toolbox. It contains every node available in Arps Euclidya, categorized by function.
