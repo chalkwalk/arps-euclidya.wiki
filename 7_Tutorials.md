@@ -1,49 +1,59 @@
-# Tutorials
+# Tutorial Series
 
-Welcome to the Arps Euclidya patching tutorials. These guides are structured in tiers of complexity to help you master the "Neon Slate" modular canvas.
+Arps Euclidya includes a series of factory patches designed to teach you the modular MIDI workflow from the ground up. You can find these in the `patches/Factory/` directory.
 
-## Tier 1: Your First Patch
+## Tutorial 0: Basic MIDI Routing
 
-The easiest way to understand the di-graph architecture is a straight passthrough.
+**Learning Goal**: Understand the basic flow from input to output.
 
-1. **Add a Midi In Node**: Open the Library sidebar, type "In", and press `Enter`. This node captures incoming notes and chords from your DAW.
-2. **Add a Midi Out Node**: Open the Library, type "Out", and press `Enter`. This is the Euclidean Engine.
-3. **Connect them**: Click and drag from the right edge (Output Port) of the `Midi In Node` to the left edge (Input Port) of the `Midi Out Node`.
-4. **Play**: Hold down a chord on your MIDI controller. The `Midi Out Node`'s Euclidean Rhythm will fire exactly the notes you are holding, in the order it receives them. Try adjusting the `Rhythm Beats` and `Pattern Beats` on the Midi Out ring to hear the synced changes instantly.
+- **Path**: `MIDI In` -> `Sort` -> `MIDI Out`
+- **Concept**: MIDI notes enter the system, are sorted into ascending order (a clean starting point for arpeggiation), and then sent to the Euclidean Engine (`MIDI Out`).
+- **Action**: Hold a chord and adjust the "Rhythm" and "Pattern" rings on the `MIDI Out` node.
 
-## Tier 2: The "Up / Down" Classic Arp
+## Tutorial 1: Sequence Transformations
 
-Now let's recreate the classic linear "Up/Down" arpeggiator using multiple sequence combinators.
+**Learning Goal**: Manipulating the sequence order.
 
-1. **The Setup**: Keep your `Midi In` and `Midi Out` from Tier 1, but delete the cable connecting them.
-2. **Sort and Reverse**: Spawn a `Sort Node` (which places notes in ascending pitch) and a `Reverse Node` (which inverses any sequence).
-3. **Route the Input**: Connect the `Midi In` to *both* the `Sort Node`, then the `Sort Node` output to the `Reverse Node` input. You have now copied the input sequence into two parallel timelines.
-4. **Concatenate**: Spawn a `Concatenate Node`. This node takes Sequence A and appends Sequence B to the end of it.
-5. **The Final Chain**:
-   - Connect the Output of `Sort` to Input A on `Concatenate`.
-   - Connect the Output of `Reverse` to Input B on `Concatenate`.
-   - Connect the Output of `Concatenate` to the input of the `Midi Out`.
-6. **Play**: Hold a chord. You will now hear the classic up-and-down sweep.
+- **Path**: `MIDI In` -> `Sort` -> `Reverse` -> `MIDI Out`
+- **Concept**: The `Reverse` node flips the sequence. In this tutorial, an ascending sorted chord becomes a descending one.
+- **Action**: Try bypassing the `Reverse` node to hear the difference in arpeggio direction.
 
-## Tier 3: Splitting to Two Outputs
+## Tutorial 2: Pattern Parallelism
 
-You are not limited to one synth. Let's make a patch that drives a bass synth on Channel 1, and a fluttery arpeggio synth on Channel 2.
+**Learning Goal**: Layering multiple transformations.
 
-1. **The Setup**: Create a `Midi In Node`.
-1. **Fold Node**: Route the `Midi In` output to the `Fold Node` input, and set the fold value to 10. This will turn up to 10 notes in the input into a single chord.
-1. **Chord Split**: Spawn a `Chord Split Node` and set the mode to `Bottom`. This rips the very lowest (bottom) pitch out of any chord and sends it to Output B (the bottom one), passing the remaining upper notes to Output A.
-1. **Route**: Connect `Fold` to `Chord Split`.
-1. **The Bass**: Spawn a `Midi Out Node`. Set its MIDI Channel to 1. Connect Output B from the `Chord Split` into this `Midi Out`. Give it a slow, steady Rhythm (e.g., 4 Steps, 4 Beats).
-1. **The Melody**: Spawn a second `Midi Out Node`. Set its MIDI Channel to 2. Connect Output A from the `Chord Split` into this `Midi Out`. Give it a fast, syncopated Euclidean configuration (e.g., 16 Steps, 7 Beats).
-1. **Play**: Hold a 4-note chord. The root note drives the steady Bass synth, while the upper triad generates a complex flutter on your Melody synth.
+- **Path**: One path goes `Sort -> Concatenate A`, another goes `Sort -> Reverse -> Concatenate B`.
+- **Concept**: The `Concatenate` node joins two sequences end-to-end. Here, we create an "Up-Down" sweep by joining the forward and reversed versions of the same input.
+- **Action**: Change the Euclidean rhythm to a longer pattern (e.g. 16 steps) to hear the full sweep.
 
-## Tier 4: Generative Polymeter
+## Tutorial 3: Chord Construction & Quantization
 
-Time to use Macros and algorithmic generation.
+**Learning Goal**: Generating complex harmonies from single notes.
 
-1. **The Setup**: Connect `Midi In` -> `Octave Stack` -> `Walk` -> `Midi Out`.
-2. **Octave Stack**: Set the stack count to 3. This triples your held chord into three distinct octaves.
-3. **Walk Node**: This introduces Brownian motion. Instead of the sequence playing linearly step-by-step, the Walker might take a step forward, stay, or step backward.
-4. **Macro Mapping**: Right click the "Forward Probability" on the `Walk Node` and assign it to "Macro 1". Right click "Rhythm Beats" on the `Midi Out` and assign it to "Macro 2".
-5. **Automate**: In your DAW, map Macro 1 to a slow LFO, and Macro 2 to your keyboard's ModWheel.
-6. **Play**: As you hold a single triad, the sequence spans 3 octaves. The DAW LFO continuously morphs the "order" of the notes from chaotic random walks to linear steps, while you manually push the ModWheel to dynamically increase the density of triggers without changing the melodic phase.
+- **Path**: `Transpose (+4)`, `Transpose (-5)`, and original input are merged via `Zip` nodes, then sent to a `Quantizer`.
+- **Concept**: `Zip` combines multiple single-note sequences into chords. The `Quantizer` (set to D Dorian) ensures that even if you play "wrong" notes, the resulting harmonies stay in key.
+- **Action**: Play single notes and listen to the emergent 3-note chords.
+
+## Tutorial 4: Generative Chords
+
+**Learning Goal**: Using the `All Notes` node for autonomous patterns.
+
+- **Path**: `All Notes` -> `Quantizer` -> `Symmetry Nodes (Converge/Diverge/Reverse)` -> `Zip` -> `MIDI Out`.
+- **Concept**: This patch requires no MIDI input. It uses all 12 chromatic notes, quantizes them to a C Aeolian scale, and then uses symmetrical transformations to build complex, 4-note evolving chords.
+- **Action**: Change the scale on the `Quantizer` to instantly morph the entire generative composition.
+
+## Tutorial 5: Multi-Channel Polyrhythms
+
+**Learning Goal**: Routing different sequence parts to different instruments.
+
+- **Path**: One sequence is split using `Chord Split` into top and bottom parts.
+- **Concept**: Three independent `MIDI Out` nodes are used, each set to a different MIDI channel with unique Euclidean rhythms and time divisions.
+- **Action**: Route MIDI Channels 1, 2, and 3 in your DAW to different instruments (e.g., Bass, Pads, Lead) to hear the polyrhythmic interplay.
+
+## Tutorial 6: MPE & Expression
+
+**Learning Goal**: Leveraging per-note expression for dynamic performance.
+
+- **Path**: `MPE MIDI In` -> `ChordN` -> `Symmetries` -> `MIDI Out` (with Pressure mapping).
+- **Concept**: This tutorial demonstrates MPE integration. Per-note pressure is mapped to output velocity (`Pressure to Velocity` set to 0.5), allowing each note in the generated chords to have its own dynamic intensity.
+- **Action**: Use an MPE controller (like a LinnStrument or Seaboard) and vary the pressure on individual fingers to "play" the arpeggio's dynamics.
