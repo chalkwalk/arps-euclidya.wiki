@@ -41,3 +41,15 @@ Every `MidiOutNode` provides internal scaling for incoming MPE dimensions:
 - **Pressure -> Velocity**: Maps MPE channel pressure natively to note velocity output.
 - **Timbre -> Velocity**: Maps MPE CC74 (Timbre) natively to note velocity output.
 These scaling factors can be inverted, added dynamically, and exposed via Macros for real-time live manipulation.
+
+## Humanize
+
+To add organic movement to your sequences, the engine features built-in **Humanize** capabilities:
+
+- Independent variations for Timing (micro-shifts off the rigid grid).
+- Velocity randomization.
+- Gate Length fluctuations, keeping repetitive arpeggios sounding natural and evolving.
+
+## Multi-Channel Output
+
+Each `MidiOutNode` instance can be assigned to a specific MIDI channel, allowing you to route different branches of your patch to entirely different software instruments or hardware synths from a single Arps Euclidya instance.

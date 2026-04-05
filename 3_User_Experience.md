@@ -39,12 +39,12 @@ To solve this and enable live performance automation:
 
 1. **Global Macros**: The plugin exposes exactly 32 "Macro" parameters to your DAW (e.g., Ableton, Bitwig, Reaper).
 2. **Mapping**: Inside Arps Euclidya, you can right-click almost any rotary knob on a node and assign it to one of these 32 Macros.
-3. **Control**: Once mapped, turning the Macro knob in your DAW (or twisting a MIDI controller mapped to that DAW parameter) will instantly control the node's parameter deep within the patch.
+3. **Control**: Once mapped, turning the Macro knob in your DAW (or twisting a MIDI controller mapped to that DAW parameter) will instantly control the node's parameter deep within the patch. All mapping assignments and removals are fully supported by the **Undo/Redo system**.
 4. **Performance**: This allows you to build a massive, complex patch "offline," decide which 4 or 5 parameters represent the "performance surface" of that patch, map them to Macros, and then perform with them live using hardware controllers.
 
 ## Interactive Feedback
 
 The graph isn't just static logic; it provides visual feedback:
 
-- **Signal Visualization**: Hovering over any patch cable displays a tooltip showing the size of the current `NoteSequence` flowing through it (e.g., "12 Steps"). The cable turns orange or red to warn you if a sequence grows dangerously long (e.g., from an uncontrolled Multiply node).
+- **Signal Visualization**: Hovering over any patch cable displays a tooltip showing the current sequence status, including length and active steps. The cable visualization uses dynamic color coding to indicate sequence state and will turn orange or red to warn you if a sequence grows dangerously long (e.g., from an uncontrolled Multiply node).
 - **Interactive UI Elements**: Some nodes, notably the `MidiOutNode` (The Euclidean Engine), feature interactive components. You can drag the circular Euclidean rings directly in the UI to shift offsets or toggle sequence steps manually.

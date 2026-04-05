@@ -1,11 +1,11 @@
 # Node Dictionary
 
-The Arps Euclidya environment offers 25+ specialized nodes, broken down into functional categories. Nodes that take `(Macros)` can have their core parameters mapped to DAW automation via the right-click menu.
+The Arps Euclidya environment offers 25+ specialized nodes, broken down into functional categories. Nodes that take `(Macros)` can have their core parameters mapped to DAW automation via the right-click menu. Additionally, all nodes feature a **Bypass toggle** in their UI header to easily A/B test processing behavior without altering patch cables.
 
 ## Core I/O & Generation
 
 - **Midi In Node**: The entry point for live performance. Captures notes and MPE data from the DAW or the on-screen keyboard. *(No Inputs, Outputs: 1)*
-- **Midi Out Node `(Macros)`**: The terminal destination and home of the Euclidean Engine. Converts the sequenced note blocks back into real-time MIDI events for the host. *(Inputs: 1, No Outputs)*
+- **Midi Out Node `(Macros)`**: The terminal destination and home of the Euclidean Engine. Converts the sequenced note blocks back into real-time MIDI events for the host. Features robust "Humanize" parameters (timing, velocity, gate variations) and per-node MIDI channel output routing for independent instrument control. *(Inputs: 1, No Outputs)*
 - **Sequence Node `(Macros)`**: A 16-step "piano roll" generator. Allows users to draw static patterns that play continuously, independent of held keys. *(No Inputs, Outputs: 1)*
 - **All Notes Node**: A utility node that steadily outputs every possible MIDI note (C-2 to G8). Useful as an input signal for test routing or scale folding. *(No Inputs, Outputs: 1)*
 - **Diagnostic Node**: Displays step count and basic stats of the incoming sequence for debugging. *(Inputs: 1, Outputs: 1)*
