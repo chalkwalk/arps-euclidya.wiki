@@ -8,22 +8,22 @@ Whether you are looking to design complex generative performance patches or deve
 
 ### User Documentation
 
-1. [Introduction to Arps Euclidya](1_Introduction.md)
+1. [Introduction to Arps Euclidya](introduction)
    * The "Big Five" features, core goals, and philosophy.
-2. [User Interface Guide](2_User_Interface.md)
+2. [User Interface Guide](user-interface)
    * Navigating the Neon Slate UI, modular canvas, and workspace.
-3. [User Experience & Workflows](3_User_Experience.md)
+3. [User Experience & Workflows](user-experience)
    * Patching gestures, creating macros, and DAW automation.
-4. [Node Dictionary](4_Node_Dictionary.md)
+4. [Node Dictionary](node-dictionary)
    * Comprehensive list of all available modules, parameters, and I/O.
-5. [The Euclidean Engine](5_Euclidean_Engine.md)
+5. [The Euclidean Engine](euclidean-engine)
    * Deep dive into the `MidiOutNode` and creating decoupled rhythms.
-6. [Tutorials](7_Tutorials.md)
+6. [Tutorials](tutorials)
    * Step-by-step guides from your very first patch to advanced generative networks.
-7. [MPE & MIDI Configuration](8_MPE_Setup.md)
+7. [MPE & MIDI Configuration](mpe-setup)
    * Essential setup instructions for both standard and MPE performance.
 
 ### Developer Documentation
 
-1. [Developer Guide](6_Developer_Guide.md)
+1. [Developer Guide](developer-guide)
    * Map of the codebase, Topological Sort mechanics, and Engine Subsystems.
