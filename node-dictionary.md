@@ -11,7 +11,7 @@ Patch cables come in three colours that indicate what type of data is flowing:
 ## Core I/O & Generation
 
 - **Midi In Node**: The entry point for live performance. Captures notes and MPE data from the DAW or the on-screen keyboard. *(No Inputs, Outputs: 1)*
-- **Midi Out Node `(Macros)`**: The terminal destination and home of the Euclidean Engine. Converts sequenced note and CC data into real-time MIDI events for the host. Port 0 (gold) accepts note sequences; Port 1 (violet) accepts a CC sequence and drives a per-CC# registry with anchor, slew, and rest-behaviour controls. Features four **Sync Modes** (Gestural, Synchronized, Deterministic, Forgiving) — see [The Euclidean Engine](euclidean-engine.md#global-timings--sync-modes) for details. Provides a **Gate %** knob (1–150% of the clock division) to set note duration, **Flex Gate** to hold pitches across adjacent steps instead of retriggering, and "Humanize" parameters (timing jitter, velocity, gate jitter). On transport stop, held notes decay within one clock division. *(Inputs: 2, No Outputs)*
+- **Midi Out Node `(Macros)`**: The terminal destination and home of the Euclidean Engine. Converts sequenced note and CC data into real-time MIDI events for the host. Port 0 (gold) accepts note sequences; Port 1 (violet) accepts a CC sequence and drives a per-CC# registry with anchor, slew, and rest-behaviour controls. Features four **Sync Modes** (Gestural, Synchronized, Deterministic, Forgiving) — see [The Euclidean Engine](euclidean-engine.md#global-timings--sync-modes) for details. Provides a **Gate %** knob (1–150% of the clock division) to set note duration, **Flex Gate** to hold pitches across adjacent steps instead of retriggering, "Humanize" parameters (timing jitter, velocity, gate jitter), and realtime MPE controls (ratchet and octave jump). On transport stop, held notes decay within one clock division. *(Inputs: 2, No Outputs)*
 - **Sequence Node `(Macros)`**: A 16-step "piano roll" generator. Allows users to draw static patterns that play continuously, independent of held keys. *(No Inputs, Outputs: 1)*
 - **All Notes Node**: A utility node that steadily outputs every possible MIDI note (C-2 to G8). Useful as an input signal for test routing or scale folding. *(No Inputs, Outputs: 1)*
 - **Diagnostic Node**: Displays step count, note pitches, velocities, active MPE conditions, and CC values for each step. Accepts both note and CC sequences (agnostic port). *(Inputs: 1, Outputs: 1)*
@@ -46,9 +46,13 @@ Patch cables come in three colours that indicate what type of data is flowing:
 
 - **Transpose Node `(Macros)`**: Shifts the entire sequence chromatically by +/- N semitones. *(Inputs: 1, Outputs: 1)*
 - **Octave Transpose Node `(Macros)`**: Shifts the sequence by +/- N full octaves. *(Inputs: 1, Outputs: 1)*
-- **Quantizer Node `(Macros)`**: Forces every note in the sequence onto a specific musical scale and key. Scale mode and "rest on drop" behavior are macro-bindable. *(Inputs: 1, Outputs: 1)*
-- **Fold Node `(Macros)`**: Constrains sequences that drift out of bounds back into a target octave range by "folding" or wrapping the overflowing pitches. *(Inputs: 1, Outputs: 1)*
-- **Unfold Node**: Expands the pitch range iteratively by pushing subsequent steps into higher or lower sub-octaves. *(Inputs: 1, Outputs: 1)*
+- **Quantizer Node `(Macros)`**: Constrains every note to a named scale and root key. Two modes are available: **Filter** drops out-of-scale notes (optionally inserting a rest to preserve rhythmic alignment), and **Snap** moves each note to the nearest in-scale step, breaking ties upward. The scale list, snap mode, and rest-on-drop toggle are macro-bindable.
+
+  Expand the node's unfolded panel to access the **Scale Editor**: an interactive step grid showing one cell per step of the active tuning. Cell brightness indicates harmonic consonance relative to the root (brighter = closer to a low-integer harmonic). Click any cell to toggle that step in or out of the scale, then hit **Save as...** to store the result as a named user scale. The compact panel provides a scale dropdown (populated from the built-in library plus your saved scales) and a root note selector.
+
+  The node is **tuning-aware**: when a microtonal tuning is loaded, the step grid automatically resizes to match the tuning's step count, quantization snaps within the new step space, and the scale dropdown switches to show only scales authored for that tuning. Switching tunings updates all Quantizer nodes in the patch live. *(Inputs: 1, Outputs: 1)*
+- **Fold Node `(Macros)`**: Condenses the sequence timeline by folding multiple steps into single chords, either in chunks or via a rolling window. *(Inputs: 1, Outputs: 1)*
+- **Unfold Node `(Macros)`**: Extracts chords into sequential linear arpeggios, with controls for ascending/descending sorting, width limits, and note dropping priorities. *(Inputs: 1, Outputs: 1)*
 
 ## Routing & Logic
 
